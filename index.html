@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Aschenwald: kostenloses Abenteuerspiel f&uuml;r Windows und Mac</title>
+<meta name="description" content="Aschenwald ist ein kostenloses Abenteuer- und &Uuml;berlebensspiel. Erkunde eine Insel, baue, meistere Dungeons und besiege elf Bosse, allein oder mit bis zu drei Freunden. Gratis Download f&uuml;r Windows und Mac.">
+<link rel="canonical" href="https://jason-glich.github.io/aschenwald/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#121814">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aschenwald">
+<meta property="og:title" content="Aschenwald: kostenloses Abenteuerspiel f&uuml;r Windows und Mac">
+<meta property="og:description" content="Aschenwald ist ein kostenloses Abenteuer- und &Uuml;berlebensspiel. Erkunde eine Insel, baue, meistere Dungeons und besiege elf Bosse, allein oder mit bis zu drei Freunden. Gratis Download f&uuml;r Windows und Mac.">
+<meta property="og:url" content="https://jason-glich.github.io/aschenwald/">
+<meta property="og:image" content="https://jason-glich.github.io/aschenwald/img/held-win.jpg">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Aschenwald","url":"https://jason-glich.github.io/aschenwald/","image":"https://jason-glich.github.io/aschenwald/img/held-win.jpg","genre":["Abenteuer","Survival"],"gamePlatform":["Windows","macOS"],"operatingSystem":"Windows 10, Windows 11, macOS","applicationCategory":"Game","inLanguage":["de","en"],"playMode":["SinglePlayer","CoOp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"CHF"}}
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* A game launcher: edition on the left, tabs on top, one great picture with the download button under it. One dark look for day and night, as the island. */
+:root {
+  --night: #0c100e; --side: #121814; --panel: #19211c; --line: #2b362f;
+  --bone: #f0e8d6; --dim: #a9aa9a; --ember: #f0883a; --leaf: #f4c65a;
+  --display: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--night); color: var(--bone); font: 17px/1.5 var(--body); overflow-x: clip; }
+img { display: block; max-width: 100%; }
+a { color: var(--leaf); }
+button { font: inherit; color: inherit; }
+h1, h2, h3, p, ol, ul { margin: 0; }
+:focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.app { display: grid; grid-template-columns: 232px minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; }
+
+/* left: which computer */
+aside { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; height: 100dvh; padding: max(20px, env(safe-area-inset-top, 0px)) 12px 18px max(12px, env(safe-area-inset-left, 0px)); }
+.logo { font: 400 30px/1 var(--display); color: var(--bone); text-decoration: none; padding: 6px 10px 22px; }
+.eds { display: grid; gap: 4px; }
+.ed { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; min-height: 60px; padding: 8px 10px; border: 0; border-radius: 4px; background: none; text-align: left; cursor: pointer; }
+.ed svg { width: 34px; height: 34px; }
+.ed b { display: block; font-weight: 600; line-height: 1.2; }
+.ed small { color: var(--dim); font-size: 14px; }
+.ed:hover { background: var(--panel); }
+.ed[aria-pressed="true"] { background: #26332b; }
+.ver { margin-top: auto; padding: 0 10px; color: var(--dim); font-size: 14px; line-height: 1.4; }
+
+/* top: the tabs */
+.top { position: sticky; top: 0; z-index: 5; background: var(--side); border-bottom: 1px solid var(--line); padding: 0 clamp(16px, 3vw, 40px); }
+nav { display: flex; gap: clamp(14px, 2.6vw, 34px); }
+nav a { color: var(--dim); text-decoration: none; font-weight: 600; padding: 17px 0 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
+nav a:hover { color: var(--bone); }
+nav a[aria-current] { color: var(--bone); border-color: var(--ember); }
+
+/* play */
+.hero { position: relative; height: calc(100vh - 170px); height: calc(100dvh - 170px); min-height: 400px; max-height: 900px; overflow: hidden; display: grid; place-items: center; }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,16,14,.10) 0, rgba(12,16,14,0) 45%, rgba(12,16,14,.62) 100%); }
+.hero h1 { position: relative; z-index: 1; align-self: start; margin-top: clamp(28px, 7vh, 80px); font: 400 clamp(52px, 10vw, 132px)/.95 var(--display); text-shadow: 0 3px 34px rgba(0,0,0,.75), 0 1px 3px rgba(0,0,0,.6); text-align: center; }
+.bar { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; background: var(--side); border-block: 1px solid var(--line); padding: 0 clamp(16px, 3vw, 40px); min-height: 92px; color: var(--dim); font-size: 15px; line-height: 1.35; }
+.bar b { color: var(--bone); font-weight: 600; }
+.bar > :last-child { text-align: right; }
+.play { display: grid; place-items: center; min-width: 300px; padding: 15px 34px 13px; margin-top: -46px; background: var(--ember); color: #1c0e03; text-decoration: none; border-radius: 4px; border: 2px solid #ffc07f; border-bottom: 6px solid #a9500f; box-shadow: 0 10px 34px rgba(0,0,0,.55); text-align: center; }
+.play strong { font: 700 24px/1.15 var(--body); }
+.play span { font-size: 15px; }
+.play:hover { background: #ff9d50; }
+.play:active { border-bottom-width: 3px; transform: translateY(3px); }
+
+.wrap { padding: clamp(24px, 3.4vw, 44px) clamp(16px, 3vw, 40px) 60px; max-width: 1320px; }
+.go { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.go a { display: grid; gap: 2px; padding: 18px 20px; background: var(--panel); border-radius: 4px; color: var(--bone); text-decoration: none; }
+.go a:hover { background: #26332b; }
+.go b { font-size: 20px; line-height: 1.2; }
+.go span { color: var(--dim); }
+.lead { margin-top: 30px; max-width: 46em; font-size: 20px; line-height: 1.45; }
+.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.about figure { margin: 0; }
+.about img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 4px; }
+.about figcaption { padding-top: 10px; color: var(--dim); }
+.about b { display: block; color: var(--bone); font-size: 20px; }
+
+h2 { font: 400 clamp(34px, 4.4vw, 48px)/1.05 var(--display); margin-bottom: 20px; }
+
+/* updates and pictures */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 16px; }
+.card { position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: var(--panel); text-align: left; cursor: pointer; }
+.card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; transition: transform .35s; }
+.card:hover img, .card:focus-visible img { transform: scale(1.05); }
+.card span { display: block; position: relative; padding: 12px 15px 15px; background: var(--panel); }
+.card b { display: block; font-size: 19px; line-height: 1.2; }
+.card small { color: var(--dim); font-size: 14px; }
+.card.first { grid-column: 1 / -1; }
+.card.first img { aspect-ratio: 21/8; min-height: 210px; }
+.card.first b { font-size: 26px; }
+.pics .card img { aspect-ratio: 16/9; }
+
+dialog { width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--side); color: var(--bone); overflow: auto; }
+dialog::backdrop { background: rgba(4,6,5,.82); }
+dialog.wide { width: min(1400px, calc(100vw - 24px)); }
+#dimg { width: 100%; max-height: 52vh; object-fit: cover; }
+.wide #dimg { max-height: calc(100dvh - 120px); object-fit: contain; background: #000; }
+.dtext { padding: 20px clamp(18px, 4vw, 34px) 26px; }
+.dtext h2 { margin: 2px 0 12px; }
+.dtext small { color: var(--dim); font-size: 15px; }
+.dtext ul { padding-left: 20px; display: grid; gap: 8px; }
+.dtext li::marker { color: var(--ember); }
+.wide .dtext { padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.x { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(8,11,9,.8); font-size: 22px; cursor: pointer; z-index: 2; }
+.pn { display: flex; gap: 8px; }
+.pn button { width: 48px; height: 44px; border: 0; border-radius: 4px; background: #26332b; font-size: 22px; cursor: pointer; }
+
+/* how-to */
+.sw { display: inline-flex; background: var(--panel); border-radius: 4px; padding: 4px; margin-bottom: 22px; }
+.sw button { min-height: 44px; padding: 0 24px; border: 0; border-radius: 3px; background: none; font-weight: 600; cursor: pointer; }
+.sw button[aria-pressed="true"] { background: var(--ember); color: #1c0e03; }
+.steps { list-style: none; padding: 0; counter-reset: s; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.steps li { counter-increment: s; background: var(--panel); border-radius: 4px; padding: 16px 20px 20px; }
+.steps li::before { content: counter(s); display: block; font: 400 44px/1 var(--display); color: var(--ember); margin-bottom: 6px; }
+.steps b { display: block; font-size: 20px; line-height: 1.25; margin-bottom: 4px; }
+.steps p { color: var(--dim); }
+em { font-style: normal; font-weight: 600; color: var(--bone); }
+.note { margin-top: 14px; background: #33240f; border-radius: 4px; padding: 16px 20px; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px 40px; margin-top: 26px; color: var(--dim); }
+.facts b { display: block; color: var(--bone); }
+h3 { font: 600 22px/1.2 var(--body); margin: 38px 0 14px; }
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ways div { background: var(--panel); border-radius: 4px; padding: 18px 20px; }
+.ways b { display: block; font-size: 19px; margin-bottom: 4px; }
+.ways p { color: var(--dim); }
+details { margin-top: 14px; background: var(--panel); border-radius: 4px; scroll-margin-top: 76px; }
+summary { cursor: pointer; padding: 17px 20px; font-weight: 600; font-size: 18px; }
+details ol { padding: 0 20px 8px 42px; display: grid; gap: 8px; }
+details > p { padding: 6px 20px 20px; color: var(--dim); }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .92em; background: #0c100e; padding: .1em .4em; border-radius: 3px; overflow-wrap: anywhere; }
+footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 28px; }
+
+@media (max-width: 860px) {
+  .app { display: block; }
+  aside { position: static; height: auto; flex-direction: row; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top, 0px)) 16px 10px; border-right: 0; }
+  .logo { font-size: 24px; padding: 0; margin-right: auto; }
+  .eds { grid-auto-flow: column; }
+  .ed { grid-template-columns: 22px auto; gap: 7px; min-height: 44px; padding: 4px 10px; font-size: 15px; }
+  .ed svg { width: 22px; height: 22px; }
+  .ed small, .ver { display: none; }
+  .top { padding: 0 14px; }
+  nav { justify-content: space-between; gap: 8px; }
+  nav a { font-size: clamp(13px, 3.75vw, 17px); padding: 13px 0 10px; }
+  .hero { height: 56vh; min-height: 320px; }
+  .bar { grid-template-columns: 1fr 1fr; padding-bottom: 14px; gap: 12px; }
+  .play { grid-column: 1 / -1; grid-row: 1; min-width: 0; width: 100%; margin-top: -34px; }
+}
+@media (max-width: 620px) {
+  .go, .about, .ways { grid-template-columns: minmax(0, 1fr); }
+  .card.first img { aspect-ratio: 16/10; }
+}
+@media (prefers-reduced-motion: reduce) { .card img { transition: none; } .card:hover img { transform: none; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <a class="logo" href="#spielen">Aschenwald</a>
+    <div class="eds" role="group" aria-label="Dein Computer">
+      <button class="ed" type="button" data-ed="win"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="5" width="28" height="19" rx="2" fill="#7fb2dc"/><rect x="6" y="8" width="22" height="13" fill="#173247"/><path d="M13 24h8l1.500 5h-11z" fill="#4c7ea6"/></svg><span><b>Windows</b><small>65 MB</small></span></button>
+      <button class="ed" type="button" data-ed="mac"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="7" width="22" height="16" rx="2" fill="#d9d6cc"/><rect x="8" y="9" width="18" height="12" fill="#3b2f52"/><path d="M2 24h30l-2 4H4z" fill="#a9a79c"/></svg><span><b>Mac</b><small>87 MB, neu</small></span></button>
+    </div>
+    <p class="ver">Letztes Update<br>14. Dezember 2026</p>
+  </aside>
+
+  <div>
+    <header class="top">
+      <nav aria-label="Bereiche">
+        <a href="#spielen">Spielen</a><a href="#updates">Updates</a><a href="#bilder">Bilder</a><a href="#installieren">Installieren</a><a href="#multiplayer">Multiplayer</a>
+      </nav>
+    </header>
+
+    <main>
+      <section data-p="spielen">
+        <div class="hero"><img id="art" src="img/held-win.jpg" alt="Die Goldesche über der Insel Aschenwald"><h1>Aschenwald</h1></div>
+        <div class="bar">
+          <div><b id="edname">Für Windows</b><br>Update vom 14. Dezember 2026</div>
+          <a class="play" id="dl" href="https://github.com/Jason-Glich/aschenwald/releases/latest/download/Aschenwald.zip" target="_blank" rel="noopener"><strong>Herunterladen</strong><span id="dlsub">Windows, 65 MB, gratis</span></a>
+          <div><b>1 bis 4 Spieler</b><br>Deutsch und Englisch</div>
+        </div>
+        <div class="wrap">
+          <div class="go">
+            <a href="#installieren"><b>So installierst du es</b><span>In drei Schritten spielen</span></a>
+            <a href="#multiplayer"><b>Mit Freunden spielen</b><span>Code eintippen, los geht’s</span></a>
+            <a href="#updates"><b>Was ist neu?</b><span>Bosshallen, Musik, Mac-Version</span></a>
+          </div>
+          <p class="lead"><b>Aschenwald</b> ist ein kostenloses Abenteuer- und Überlebensspiel für Windows und Mac. Sammeln, bauen, Dungeons erkunden und Bosse besiegen, allein oder mit bis zu drei Freunden.</p>
+          <div class="about">
+            <figure><img src="img/insel.jpg" alt="Blick über die Insel" loading="lazy"><figcaption><b>Erkunde eine Insel</b>Jedes neue Spiel baut sie anders: Wälder, Dörfer, Höhlen und ein Vulkan.</figcaption></figure>
+            <figure><img src="img/kampf.jpg" alt="Kampf gegen einen Boss" loading="lazy"><figcaption><b>Besiege elf Bosse</b>Jeder kämpft anders und wird stärker, je stärker du bist.</figcaption></figure>
+            <figure><img src="img/baum.jpg" alt="Die Goldesche im Krater" loading="lazy"><figcaption><b>Rette die Goldesche</b>Der Baum im Vulkan stirbt. Am Ende entscheidest du, was aus der Insel wird.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section data-p="updates" hidden><div class="wrap">
+        <h2>Updates</h2>
+        <div class="grid" id="ups"></div>
+      </div></section>
+
+      <section data-p="bilder" hidden><div class="wrap">
+        <h2>Bilder aus dem Spiel</h2>
+        <div class="grid pics" id="pics"></div>
+      </div></section>
+
+      <section data-p="installieren" hidden><div class="wrap">
+        <h2>Installieren</h2>
+        <div class="sw" role="group" aria-label="Dein Computer"><button type="button" data-ed="win">Windows</button><button type="button" data-ed="mac">Mac</button></div>
+        <div data-for="win">
+          <ol class="steps">
+            <li><b>Herunterladen</b><p><a href="https://github.com/Jason-Glich/aschenwald/releases/latest/download/Aschenwald.zip" target="_blank" rel="noopener">Aschenwald für Windows</a>, 65 MB</p></li>
+            <li><b>Auspacken</b><p>Rechtsklick auf die Datei, dann <em>Alle extrahieren</em>.</p></li>
+            <li><b>Spielen</b><p>Im neuen Ordner <em>Aschenwald.exe</em> doppelklicken.</p></li>
+          </ol>
+          <p class="note"><b>Windows warnt dich?</b> Klick auf <em>Weitere Informationen</em> und dann auf <em>Trotzdem ausführen</em>. Das Spiel ist nicht bei Microsoft angemeldet, darum kommt die Frage.</p>
+          <div class="facts"><p><b>System</b>Windows 10 oder 11</p><p><b>Grafik</b>Karte mit Vulkan</p><p><b>Platz</b>rund 140 MB</p><p><b>Langsam?</b>Grafik auf „Sehr niedrig“ stellen</p></div>
+        </div>
+        <div data-for="mac">
+          <ol class="steps">
+            <li><b>Herunterladen</b><p><a href="https://github.com/Jason-Glich/aschenwald/releases/download/mac/Aschenwald-Mac.zip" target="_blank" rel="noopener">Aschenwald für Mac</a>, 87 MB. Safari packt es selbst aus.</p></li>
+            <li><b>In „Programme“ ziehen</b><p>Nur dort installieren sich Updates von selbst.</p></li>
+            <li><b>Einmal öffnen</b><p>Der Mac warnt dich. Klick auf <em>Fertig</em>, nicht auf <em>In den Papierkorb legen</em>.</p></li>
+            <li><b>Erlauben</b><p><em>Systemeinstellungen</em>, <em>Datenschutz &amp; Sicherheit</em>, ganz unten <em>Dennoch öffnen</em>. Nur beim ersten Mal.</p></li>
+          </ol>
+          <p class="note"><b>Ganz neu:</b> Die Mac-Version ist noch auf keinem echten Mac ausprobiert worden. Geht etwas nicht, sag uns bitte Bescheid.</p>
+          <div class="facts"><p><b>Apple-Chip</b>ab macOS 13</p><p><b>Intel-Chip</b>ab macOS 11</p><p><b>Platz</b>rund 200 MB</p><p><b>Wegwerfen im Rucksack</b>mit Cmd statt Strg</p></div>
+        </div>
+        <h3>Und danach?</h3>
+        <p>Gibt es eine neue Version, erscheint im Hauptmenü ein Knopf. Deine Spielstände bleiben erhalten.</p>
+      </div></section>
+
+      <section data-p="multiplayer" hidden><div class="wrap">
+        <h2>Multiplayer</h2>
+        <ol class="steps">
+          <li><b>Einer öffnet die Insel</b><p>Im Hauptmenü <em>Mit Freunden spielen</em>, dann <em>Eine Insel öffnen</em>. Fragt Windows nach der Firewall, klick auf <em>Ja</em>.</p></li>
+          <li><b>Code verschicken</b><p>In der Lobby steht ein Code wie <code>2736-EL5</code>. Schick ihn deinen Freunden.</p></li>
+          <li><b>Freunde treten bei</b><p><em>Mit Freunden spielen</em>, Code eintippen, <em>Beitreten</em>. Dann drücken alle <em>Start</em>.</p></li>
+        </ol>
+        <p class="note">Alle brauchen <b>dieselbe Version</b>. Ist das Spiel noch auf Englisch, stellst du es unter <em>Settings</em> auf Deutsch.</p>
+        <h3>Wo sind deine Freunde?</h3>
+        <div class="ways">
+          <div><b>Im gleichen WLAN</b><p>Nehmt den Code „Gleiches WLAN“. Mehr braucht es nicht.</p></div>
+          <div><b>Bei sich zu Hause</b><p>Nehmt den Code „Anderes WLAN“. Klappt er nicht, hilft der <a href="#router">Router</a> oder ein VPN.</p></div>
+          <div><b>Am einfachsten: VPN</b><p>Alle installieren <a href="https://www.radmin-vpn.com/" target="_blank" rel="noopener">Radmin VPN</a> und treten demselben Netzwerk bei. In der Lobby steht dann ein eigener Code dafür. Spielt ein Mac mit: <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a>. Beide sind gratis.</p></div>
+        </div>
+        <details id="router">
+          <summary>Router einrichten, Schritt für Schritt</summary>
+          <ol>
+            <li>Die Router-Adresse aus der Lobby im Browser öffnen, oft <code>http://192.168.1.1</code>. Das Passwort steht meist hinten auf dem Gerät.</li>
+            <li>Den Punkt <em>Portfreigabe</em> suchen. Er heisst auch <em>Port Forwarding</em> oder <em>NAT</em>.</li>
+            <li>Neue Regel: Protokoll <code>UDP</code>, Port <code>24680</code>, Ziel ist die Adresse deines PCs, zum Beispiel <code>192.168.1.23</code>.</li>
+            <li>Speichern, die Insel neu öffnen und den Code „Anderes WLAN“ verschicken.</li>
+          </ol>
+          <p>Nur der Gastgeber macht das, und nur einmal. Manche Anbieter lassen es nicht zu, dann nehmt ein VPN.</p>
+        </details>
+      </div></section>
+    </main>
+    <footer>Ein Hobbyprojekt, gebaut mit der Godot Engine.</footer>
+  </div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <button class="x" type="button" id="dx" aria-label="Schliessen">✕</button>
+  <img id="dimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="">
+  <div class="dtext"><div><small id="ddate"></small><h2 id="dtitle"></h2><ul id="dlist"></ul></div><div class="pn" id="dpn"><button type="button" id="prev" aria-label="Voriges Bild">‹</button><button type="button" id="next" aria-label="Nächstes Bild">›</button></div></div>
+</dialog>
+
+<script>
+{
+  const EDS = {
+    win: { name: "Für Windows", sub: "Windows, 65 MB, gratis", art: "img/held-win.jpg", url: "https://github.com/Jason-Glich/aschenwald/releases/latest/download/Aschenwald.zip" },
+    mac: { name: "Für Mac", sub: "Mac, 87 MB, gratis", art: "img/held-mac.jpg", url: "https://github.com/Jason-Glich/aschenwald/releases/download/mac/Aschenwald-Mac.zip" },
+  };
+  // Newest first. The text of an update only shows once its card is opened.
+  const UPS = [
+    { img: "img/up-hallen.jpg", date: "14. Dezember 2026", t: "Neue Hallen und Musik für jeden Boss", l: ["Jeder der elf Bosse hat sein eigenes Musikstück.", "Die Hallen sind doppelt so hoch: ein Festsaal unter Wurzeln, eine Bibliothek im Meer, ein Thron zwischen Lavafällen.", "Bosse werden stärker, je stärker du bist und je mehr Freunde mitkämpfen."] },
+    { img: "img/up-mac.jpg", date: "14. Dezember 2026", t: "Aschenwald für den Mac", l: ["Läuft auf Macs mit Apple- und Intel-Chip.", "Noch auf keinem echten Mac ausprobiert: Sag uns, ob es klappt."] },
+    { img: "img/up-bosse.jpg", date: "14. Dezember 2026", t: "Jeder Boss ist ein eigenes Wesen", l: ["Ein laufender Baum, ein Tintenwesen, eine Königin mit Flügeln aus Feuer.", "Drei neue Bosse: Brutmutter, Knochenkönig und Frostwurm.", "Jeder hat Schwächen. Goldene Zahlen heissen: Das wirkt gut."] },
+    { img: "img/up-baum.jpg", date: "14. Dezember 2026", t: "Die Geschichte der Goldesche", l: ["Der grosse Baum steht im Krater und zeigt, wie weit du bist.", "An Laternenfeuern rastest, speicherst und reist du.", "Drei verschiedene Enden."] },
+    { img: "img/up-zauber.jpg", date: "7. Dezember 2026", t: "Geisterruf und neue Pfeile", l: ["Neuer Zauber: Ein Geisterkrieger kämpft 40 Sekunden an deiner Seite.", "Aurel der Magier lehrt dich im Dorf Zauber.", "Feuerstein-, Silber-, Glut- und Feuerpfeile."] },
+    { img: "img/up-schmied.jpg", date: "7. Dezember 2026", t: "Waffen verbessern beim Schmied", l: ["Mit Monsterkugeln schmiedest du Waffen bis Stufe 10.", "Legendäre Waffen brauchen Kugeln von Bossen.", "Sieben neue Talismane.", "Schwere Schläge bringen Gegner ins Taumeln."] },
+    { img: "img/up-waffen.jpg", date: "7. Dezember 2026", t: "Sechs legendäre Waffen", l: ["Jede gibt es nur einmal pro Welt, jede hat einen eigenen Spezialangriff.", "Neue Inseln sind grösser und haben jedes Mal eine andere Küste.", "Beim Schmied lernst du das Schmieden."] },
+    { img: "img/up-raetsel.jpg", date: "6. Dezember 2026", t: "Geheime Kammern und Rätselverse", l: ["Hinter rissigen Wänden liegen versteckte Kammern.", "Verse an der Wand verraten die Lösung der Rätsel.", "Bosse schützen sich bei halber Kraft mit Kristallen."] },
+    { img: "img/up-speichern.jpg", date: "6. Dezember 2026", t: "Sicher speichern, leichter anfangen", l: ["Das Spiel speichert jede Minute, beim Beenden und vor jedem Update.", "Die leichtesten Dungeons liegen jetzt kurz vor den Dörfern.", "Auf Strassen läufst du etwas schneller."] },
+    { img: "img/up-schatz.jpg", date: "6. Dezember 2026", t: "Bewachte Schätze, seltene Erze", l: ["Vergrabene Schätze haben drei Wächter, Inselschätze fünf.", "Je besser ein Erz, desto seltener ist es.", "Erze und Barren bringen beim Verkaufen mehr Münzen."] },
+    { img: "img/up-freunde.jpg", date: "6. Dezember 2026", t: "Besser zusammen spielen", l: ["Nimm deinen eigenen Helden mit auf die Insel deines Freundes.", "Ihr seht euch auch in Höhlen und Dungeons, samt euren Zaubern.", "Der Gastgeber stellt die Schwierigkeit für alle ein."] },
+    { img: "img/up-labyrinth.jpg", date: "6. Dezember 2026", t: "Dungeons werden Labyrinthe", l: ["Enge Gänge, Sackgassen und Schätze am Ende versteckter Wege.", "Die Karte zeigt nur, was du schon erkundet hast.", "Angriffstaste halten lädt den Schlag auf."] },
+    { img: "img/up-pferde.jpg", date: "5. Dezember 2026", t: "Pferde, Wagen und Händler", l: ["Wildpferde mit Beeren zähmen und reiten.", "Einen Pferdewagen bauen, der deine Ladung zieht.", "Händler nehmen dich ins nächste Dorf mit."] },
+    { img: "img/up-ruestung.jpg", date: "5. Dezember 2026", t: "Helme, Beinschienen und Umhänge", l: ["Vier neue Umhänge mit eigenen Vorteilen.", "Gute Rüstung und Waffen halten viel länger.", "Mit der Ausweichrolle rollst du durch Angriffe hindurch."] },
+    { img: "img/up-dungeons.jpg", date: "5. Dezember 2026", t: "Offene Dungeons", l: ["Sechs alte Steintore in der Welt, von leicht bis tödlich.", "Drei neue Innenwelten: Kristallhöhle, Wächtertempel und Eishöhle.", "Was du geräumt hast, bleibt bis zum nächsten Tag leer."] },
+    { img: "img/up-fallen.jpg", date: "5. Dezember 2026", t: "Fallen, neue Erze, neue Gegner", l: ["Schwingende Klingen, Flammen und Stampfer.", "Kupfer, Silber und Glutstein für neue Waffen und Rüstungen.", "Jeder Dungeon hat eigene Bewohner."] },
+    { img: "img/up-parieren.jpg", date: "5. Dezember 2026", t: "Parieren und zweite Boss-Phase", l: ["Im richtigen Moment blocken pariert den Schlag.", "Bosse erheben sich bei halber Kraft stärker.", "Der Veilwood ist versiegelt, bis du sein Siegel findest."] },
+    { img: "img/up-nacht.jpg", date: "5. Dezember 2026", t: "Deutsch und gemeinsam schlafen", l: ["Das ganze Spiel gibt es auf Deutsch.", "Online vergeht die Nacht, wenn alle im Bett liegen.", "Zu zweit passt ihr in ein Bett."] },
+    { img: "img/up-bauen.jpg", date: "4. Dezember 2026", t: "Frei bauen, kochen, Bogen schiessen", l: ["Stapel Stämme, wie du willst, und säg sie mit der Axt zu.", "Fleisch am Feuer braten, Erz in der Schmiede schmelzen.", "Steinschleuder und Bogen."] },
+    { img: "img/up-app.jpg", date: "4. Dezember 2026", t: "Aschenwald wird eine App", l: ["Doppelklick auf Aschenwald.exe genügt.", "Neue Grafikstufe Ultra.", "Sieben Erzähler am Wegrand kennen die alte Geschichte."] },
+    { img: "img/up-codes.jpg", date: "3. Dezember 2026", t: "Beitreten mit kurzem Code", l: ["Freunde treten mit einem kurzen Code bei.", "Karte und Kompass zeigen, wo die anderen sind.", "Fünf Speicherplätze für deine Inseln."] },
+  ];
+  const PICS = [
+    ["img/held-win.jpg", "Die Goldesche im Morgenlicht"],
+    ["img/pic-koenigin.jpg", "Ysolde, die Aschenkönigin"],
+    ["img/pic-kueste.jpg", "Die Landebucht am Abend"],
+    ["img/pic-spinne.jpg", "Im Nest der Brutmutter"],
+    ["img/held-mac.jpg", "Herbstwald unter der Goldesche"],
+    ["img/pic-archiv.jpg", "Ilmar in der versunkenen Bibliothek"],
+    ["img/pic-schleier.jpg", "Der blaue Schleierwald"],
+    ["img/pic-koloss.jpg", "Der Riese aus Stein"],
+    ["img/pic-dorf.jpg", "Dorfplatz bei Sonnenuntergang"],
+    ["img/pic-knochen.jpg", "Der Knochenkönig in seiner Gruft"],
+    ["img/pic-jorek.jpg", "Kampf am nächtlichen Strand"],
+    ["img/pic-wurm.jpg", "Der Frostwurm"],
+    ["img/pic-herbst.jpg", "Abend im Herbstwald"],
+    ["img/pic-wurzel.jpg", "Ostwin, der Wurzelvater"],
+    ["img/pic-ritt.jpg", "Ritt durch den Wald"],
+    ["img/pic-klingen.jpg", "Schwingende Klingen im Dungeon"],
+    ["img/pic-lager.jpg", "Am Lagerfeuer mit Freunden"],
+    ["img/up-baum.jpg", "Lava am Fuss der Goldesche"],
+  ];
+
+  const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const dlg = $("#dlg");
+  let at = 0;
+
+  $("#ups").innerHTML = UPS.map((u, i) => `<button class="card${i ? "" : " first"}" type="button" data-u="${i}"><img src="${u.img}" alt="" loading="lazy"><span><b>${esc(u.t)}</b><small>${u.date}</small></span></button>`).join("");
+  $("#pics").innerHTML = PICS.map((p, i) => `<button class="card" type="button" data-i="${i}" aria-label="${esc(p[1])}"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"></button>`).join("");
+
+  const openUp = i => {
+    const u = UPS[i];
+    dlg.className = ""; $("#dpn").hidden = true; $("#dlist").hidden = false;
+    $("#dimg").src = u.img; $("#dimg").alt = u.t;
+    $("#ddate").textContent = u.date; $("#dtitle").textContent = u.t;
+    $("#dlist").innerHTML = u.l.map(x => `<li>${esc(x)}</li>`).join("");
+    dlg.showModal(); dlg.scrollTop = 0;
+  };
+  const showPic = i => {
+    at = (i + PICS.length) % PICS.length;
+    dlg.className = "wide"; $("#dpn").hidden = false; $("#dlist").hidden = true; $("#ddate").textContent = "";
+    $("#dimg").src = PICS[at][0]; $("#dimg").alt = PICS[at][1]; $("#dtitle").textContent = PICS[at][1];
+    if (!dlg.open) dlg.showModal();
+  };
+  $("#ups").onclick = e => { const b = e.target.closest("[data-u]"); if (b) openUp(+b.dataset.u); };
+  $("#pics").onclick = e => { const b = e.target.closest("[data-i]"); if (b) showPic(+b.dataset.i); };
+  $("#dx").onclick = () => dlg.close();
+  $("#prev").onclick = () => showPic(at - 1);
+  $("#next").onclick = () => showPic(at + 1);
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.onkeydown = e => { if (dlg.className !== "wide") return; if (e.key === "ArrowRight") showPic(at + 1); if (e.key === "ArrowLeft") showPic(at - 1); };
+
+  const edition = k => {
+    const d = EDS[k];
+    all("[data-ed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === k));
+    all("[data-for]").forEach(b => b.hidden = b.dataset.for !== k);
+    $("#edname").textContent = d.name; $("#dlsub").textContent = d.sub; $("#dl").href = d.url; $("#art").src = d.art;
+  };
+  all("[data-ed]").forEach(b => b.onclick = () => edition(b.dataset.ed));
+  edition(/Mac/.test(navigator.platform || navigator.userAgent) && !(navigator.maxTouchPoints > 1) ? "mac" : "win");
+
+  // #router and #mac are opened by the game itself: keep them working
+  const route = () => {
+    let h = location.hash.slice(1);
+    const deep = h;
+    if (h === "mac" || h === "windows") { edition(h === "mac" ? "mac" : "win"); h = "installieren"; }
+    if (h === "router") h = "multiplayer";
+    if (!document.querySelector(`[data-p="${CSS.escape(h)}"]`)) h = "spielen";
+    all("[data-p]").forEach(s => s.hidden = s.dataset.p !== h);
+    all("nav a").forEach(a => a.hash === "#" + h ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    if (dlg.open) dlg.close();
+    if (deep === "router") { $("#router").open = true; $("#router").scrollIntoView(); } else scrollTo(0, 0);
+  };
+  addEventListener("hashchange", route);
+  route();
+}
+</script>
+</body>
+</html>
