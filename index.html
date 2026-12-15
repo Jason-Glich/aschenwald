@@ -76,7 +76,7 @@ nav a[aria-current] { color: var(--bone); border-color: var(--ember); }
 .play:active { border-bottom-width: 3px; transform: translateY(3px); }
 
 .wrap { padding: clamp(24px, 3.4vw, 44px) clamp(16px, 3vw, 40px) 60px; max-width: 1320px; }
-.go { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.go { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .go a { display: grid; gap: 2px; padding: 18px 20px; background: var(--panel); border-radius: 4px; color: var(--bone); text-decoration: none; }
 .go a:hover { background: #26332b; }
 .go b { font-size: 20px; line-height: 1.2; }
@@ -196,6 +196,7 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
             <a href="#installieren"><b>So installierst du es</b><span>In drei Schritten spielen</span></a>
             <a href="#multiplayer"><b>Mit Freunden spielen</b><span>Code eintippen, los geht’s</span></a>
             <a href="#updates"><b>Was ist neu?</b><span>Bosshallen, Musik, Mac-Version</span></a>
+            <a href="spielen/"><b>Auf dem Handy spielen</b><span>Kleine Version im Browser</span></a>
           </div>
           <p class="lead"><b>Aschenwald</b> ist ein kostenloses Abenteuer- und Überlebensspiel für Windows und Mac. Sammeln, bauen, Dungeons erkunden und Bosse besiegen, allein oder mit bis zu drei Freunden.</p>
           <div class="about">
@@ -283,6 +284,7 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
   const EDS = {
     win: { name: "Für Windows", sub: "Windows, 65 MB, gratis", art: "img/held-win.jpg", url: "https://github.com/Jason-Glich/aschenwald/releases/latest/download/Aschenwald.zip" },
     mac: { name: "Für Mac", sub: "Mac, 87 MB, gratis", art: "img/held-mac.jpg", url: "https://github.com/Jason-Glich/aschenwald/releases/download/mac/Aschenwald-Mac.zip" },
+    phone: { name: "Für das Handy", sub: "Im Browser spielen, gratis", art: "img/held-win.jpg", url: "spielen/" },
   };
   // Newest first. The text of an update only shows once its card is opened.
   const UPS = [
@@ -364,9 +366,13 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
     all("[data-ed]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ed === k));
     all("[data-for]").forEach(b => b.hidden = b.dataset.for !== k);
     $("#edname").textContent = d.name; $("#dlsub").textContent = d.sub; $("#dl").href = d.url; $("#art").src = d.art;
+    $("#dl").target = d.url.startsWith("http") ? "_blank" : "_self";
+    $("#dl strong").textContent = k === "phone" ? "Jetzt spielen" : "Herunterladen";
   };
   all("[data-ed]").forEach(b => b.onclick = () => edition(b.dataset.ed));
-  edition(/Mac/.test(navigator.platform || navigator.userAgent) && !(navigator.maxTouchPoints > 1) ? "mac" : "win");
+  // phones and tablets (an iPad says it is a Mac, but has a touch screen) get the browser version
+  const phone = /Android|iPhone|iPad|iPod|Mobile/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+  edition(phone ? "phone" : /Mac/.test(navigator.platform || navigator.userAgent) ? "mac" : "win");
 
   // #router and #mac are opened by the game itself: keep them working
   const route = () => {
