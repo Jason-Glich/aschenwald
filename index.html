@@ -174,7 +174,7 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
       <button class="ed" type="button" data-ed="mac"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="6" y="7" width="22" height="16" rx="2" fill="#d9d6cc"/><rect x="8" y="9" width="18" height="12" fill="#3b2f52"/><path d="M2 24h30l-2 4H4z" fill="#a9a79c"/></svg><span><b>Mac</b><small>87 MB</small></span></button>
       <button class="ed" type="button" data-ed="phone"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="9" y="3" width="16" height="28" rx="3" fill="#e0a050"/><rect x="11" y="6" width="12" height="20" fill="#2b1d0c"/><circle cx="17" cy="28.500" r="1.200" fill="#2b1d0c"/></svg><span><b>Handy</b><small>im Browser, neu</small></span></button>
     </div>
-    <p class="ver">Letztes Update<br>15. Dezember 2026</p>
+    <p class="ver">Letztes Update<br>16. Dezember 2026</p>
   </aside>
 
   <div>
@@ -188,7 +188,7 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
       <section data-p="spielen">
         <div class="hero"><img id="art" src="img/held-win.jpg" alt="Die Goldesche über der Insel Aschenwald"><h1>Aschenwald</h1></div>
         <div class="bar">
-          <div><b id="edname">Für Windows</b><br><span id="eddate">Update vom 15. Dezember 2026</span></div>
+          <div><b id="edname">Für Windows</b><br><span id="eddate">Update vom 16. Dezember 2026</span></div>
           <a class="play" id="dl" href="https://github.com/Jason-Glich/aschenwald/releases/latest/download/Aschenwald.zip" target="_blank" rel="noopener"><strong>Herunterladen</strong><span id="dlsub">Windows, 65 MB, gratis</span></a>
           <div><b id="edplay">1 bis 8 Spieler</b><br>Deutsch und Englisch</div>
         </div>
@@ -298,6 +298,7 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
   };
   // Newest first. The text of an update only shows once its card is opened.
   const UPS = [
+    { img: "img/up-hilfe.jpg", date: "16. Dezember 2026", t: "Hilfe für den Anfang", l: ["Beten und Meditieren stehen jetzt auf der ersten Seite der Gesten, und das Spiel sagt dir, wozu sie gut sind.", "Fahr mit der Maus über einen Gegenstand: Eine kurze Karte sagt, was er macht. Am Boden steht es gleich unter dem Namen.", "Die Leute im Dorf geben dir Tipps und haben weniger, aber bessere Fragen. Ein paar Wände, durch die man laufen konnte, sind jetzt fest."] },
     { img: "img/up-acht.jpg", date: "15. Dezember 2026", t: "Bis zu 8 Spieler", l: ["Jetzt spielen bis zu acht Leute zusammen auf einer Insel: der Gastgeber und sieben Freunde.", "In der Wartehalle stehen alle nebeneinander am Strand.", "Bosse werden mit jedem Freund stärker."] },
     { img: "img/up-handy.jpg", date: "15. Dezember 2026", t: "Aschenwald auf dem Handy", l: ["Eine kleine Version für Android und iPhone, direkt im Browser, ohne Download.", "Knöpfe auf dem Bildschirm: Kreis links zum Laufen, rechts wischen zum Schauen.", "Eine eigene kleine Insel mit drei Toren und sechs offenen Verliesen."] },
     { img: "img/up-hallen.jpg", date: "14. Dezember 2026", t: "Neue Hallen und Musik für jeden Boss", l: ["Jeder der elf Bosse hat sein eigenes Musikstück.", "Die Hallen sind doppelt so hoch: ein Festsaal unter Wurzeln, eine Bibliothek im Meer, ein Thron zwischen Lavafällen.", "Bosse werden stärker, je stärker du bist und je mehr Freunde mitkämpfen."] },
@@ -379,7 +380,7 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
     all("[data-for]").forEach(b => b.hidden = b.dataset.for !== k);
     $("#edname").textContent = d.name; $("#dlsub").textContent = d.sub; $("#dl").href = d.url; $("#art").src = d.art;
     $("#dl").target = d.url.startsWith("http") ? "_blank" : "_self";
-    $("#eddate").textContent = d.date || "Update vom 15. Dezember 2026";
+    $("#eddate").textContent = d.date || "Update vom 16. Dezember 2026";
     $("#edplay").textContent = d.play || "1 bis 8 Spieler";
     $("#dl strong").textContent = k === "phone" ? "Jetzt spielen" : "Herunterladen";
   };
