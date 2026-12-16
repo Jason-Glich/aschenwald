@@ -99,6 +99,13 @@ h2 { font: 400 clamp(34px, 4.4vw, 48px)/1.05 var(--display); margin-bottom: 20px
 .card b { display: block; font-size: 19px; line-height: 1.2; }
 .card small { color: var(--dim); font-size: 14px; }
 .card.first { grid-column: 1 / -1; }
+.smallh { margin: 38px 0 4px; font-size: 22px; }
+.smallp { color: var(--dim); margin: 0 0 12px; font-size: 15px; }
+.smallups details { background: var(--panel); border-radius: 4px; margin: 0 0 8px; padding: 10px 15px; }
+.smallups summary { cursor: pointer; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.smallups summary b { font-size: 17px; }
+.smallups summary small { color: var(--dim); font-size: 14px; }
+.smallups ul { margin: 8px 0 2px; padding-left: 20px; color: var(--dim); }
 .card.first img { aspect-ratio: 21/8; min-height: 210px; }
 .card.first b { font-size: 26px; }
 .pics .card img { aspect-ratio: 16/9; }
@@ -211,6 +218,9 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
       <section data-p="updates" hidden><div class="wrap">
         <h2>Updates</h2>
         <div class="grid" id="ups"></div>
+        <h3 class="smallh">Kleine Updates</h3>
+        <p class="smallp">Fehler behoben und kleine Verbesserungen, ohne neue Orte oder Gegenstände.</p>
+        <div class="smallups" id="smallups"></div>
       </div></section>
 
       <section data-p="bilder" hidden><div class="wrap">
@@ -298,30 +308,30 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
   };
   // Newest first. The text of an update only shows once its card is opened.
   const UPS = [
-    { img: "img/up-hilfe.jpg", date: "16. Dezember 2026", t: "Hilfe für den Anfang", l: ["Beten und Meditieren stehen jetzt auf der ersten Seite der Gesten, und das Spiel sagt dir, wozu sie gut sind.", "Fahr mit der Maus über einen Gegenstand: Eine kurze Karte sagt, was er macht. Am Boden steht es gleich unter dem Namen.", "Die Leute im Dorf geben dir Tipps und haben weniger, aber bessere Fragen. Ein paar Wände, durch die man laufen konnte, sind jetzt fest."] },
-    { img: "img/up-acht.jpg", date: "15. Dezember 2026", t: "Bis zu 8 Spieler", l: ["Jetzt spielen bis zu acht Leute zusammen auf einer Insel: der Gastgeber und sieben Freunde.", "In der Wartehalle stehen alle nebeneinander am Strand.", "Bosse werden mit jedem Freund stärker."] },
+    { img: "img/up-hilfe.jpg", date: "16. Dezember 2026", small: 1, t: "Hilfe für den Anfang", l: ["Beten und Meditieren stehen jetzt auf der ersten Seite der Gesten, und das Spiel sagt dir, wozu sie gut sind.", "Fahr mit der Maus über einen Gegenstand: Eine kurze Karte sagt, was er macht. Am Boden steht es gleich unter dem Namen.", "Die Leute im Dorf geben dir Tipps und haben weniger, aber bessere Fragen. Ein paar Wände, durch die man laufen konnte, sind jetzt fest."] },
+    { img: "img/up-acht.jpg", date: "15. Dezember 2026", small: 1, t: "Bis zu 8 Spieler", l: ["Jetzt spielen bis zu acht Leute zusammen auf einer Insel: der Gastgeber und sieben Freunde.", "In der Wartehalle stehen alle nebeneinander am Strand.", "Bosse werden mit jedem Freund stärker."] },
     { img: "img/up-handy.jpg", date: "15. Dezember 2026", t: "Aschenwald auf dem Handy", l: ["Eine kleine Version für Android und iPhone, direkt im Browser, ohne Download.", "Knöpfe auf dem Bildschirm: Kreis links zum Laufen, rechts wischen zum Schauen.", "Eine eigene kleine Insel mit drei Toren und sechs offenen Verliesen."] },
     { img: "img/up-hallen.jpg", date: "14. Dezember 2026", t: "Neue Hallen und Musik für jeden Boss", l: ["Jeder der elf Bosse hat sein eigenes Musikstück.", "Die Hallen sind doppelt so hoch: ein Festsaal unter Wurzeln, eine Bibliothek im Meer, ein Thron zwischen Lavafällen.", "Bosse werden stärker, je stärker du bist und je mehr Freunde mitkämpfen."] },
-    { img: "img/up-mac.jpg", date: "14. Dezember 2026", t: "Aschenwald für den Mac", l: ["Läuft auf Macs mit Apple- und Intel-Chip.", "Noch auf keinem echten Mac ausprobiert: Sag uns, ob es klappt."] },
+    { img: "img/up-mac.jpg", date: "14. Dezember 2026", small: 1, t: "Aschenwald für den Mac", l: ["Läuft auf Macs mit Apple- und Intel-Chip.", "Noch auf keinem echten Mac ausprobiert: Sag uns, ob es klappt."] },
     { img: "img/up-bosse.jpg", date: "14. Dezember 2026", t: "Jeder Boss ist ein eigenes Wesen", l: ["Ein laufender Baum, ein Tintenwesen, eine Königin mit Flügeln aus Feuer.", "Drei neue Bosse: Brutmutter, Knochenkönig und Frostwurm.", "Jeder hat Schwächen. Goldene Zahlen heissen: Das wirkt gut."] },
     { img: "img/up-baum.jpg", date: "14. Dezember 2026", t: "Die Geschichte der Goldesche", l: ["Der grosse Baum steht im Krater und zeigt, wie weit du bist.", "An Laternenfeuern rastest, speicherst und reist du.", "Drei verschiedene Enden."] },
     { img: "img/up-zauber.jpg", date: "7. Dezember 2026", t: "Geisterruf und neue Pfeile", l: ["Neuer Zauber: Ein Geisterkrieger kämpft 40 Sekunden an deiner Seite.", "Aurel der Magier lehrt dich im Dorf Zauber.", "Feuerstein-, Silber-, Glut- und Feuerpfeile."] },
     { img: "img/up-schmied.jpg", date: "7. Dezember 2026", t: "Waffen verbessern beim Schmied", l: ["Mit Monsterkugeln schmiedest du Waffen bis Stufe 10.", "Legendäre Waffen brauchen Kugeln von Bossen.", "Sieben neue Talismane.", "Schwere Schläge bringen Gegner ins Taumeln."] },
     { img: "img/up-waffen.jpg", date: "7. Dezember 2026", t: "Sechs legendäre Waffen", l: ["Jede gibt es nur einmal pro Welt, jede hat einen eigenen Spezialangriff.", "Neue Inseln sind grösser und haben jedes Mal eine andere Küste.", "Beim Schmied lernst du das Schmieden."] },
     { img: "img/up-raetsel.jpg", date: "6. Dezember 2026", t: "Geheime Kammern und Rätselverse", l: ["Hinter rissigen Wänden liegen versteckte Kammern.", "Verse an der Wand verraten die Lösung der Rätsel.", "Bosse schützen sich bei halber Kraft mit Kristallen."] },
-    { img: "img/up-speichern.jpg", date: "6. Dezember 2026", t: "Sicher speichern, leichter anfangen", l: ["Das Spiel speichert jede Minute, beim Beenden und vor jedem Update.", "Die leichtesten Dungeons liegen jetzt kurz vor den Dörfern.", "Auf Strassen läufst du etwas schneller."] },
-    { img: "img/up-schatz.jpg", date: "6. Dezember 2026", t: "Bewachte Schätze, seltene Erze", l: ["Vergrabene Schätze haben drei Wächter, Inselschätze fünf.", "Je besser ein Erz, desto seltener ist es.", "Erze und Barren bringen beim Verkaufen mehr Münzen."] },
-    { img: "img/up-freunde.jpg", date: "6. Dezember 2026", t: "Besser zusammen spielen", l: ["Nimm deinen eigenen Helden mit auf die Insel deines Freundes.", "Ihr seht euch auch in Höhlen und Dungeons, samt euren Zaubern.", "Der Gastgeber stellt die Schwierigkeit für alle ein."] },
+    { img: "img/up-speichern.jpg", date: "6. Dezember 2026", small: 1, t: "Sicher speichern, leichter anfangen", l: ["Das Spiel speichert jede Minute, beim Beenden und vor jedem Update.", "Die leichtesten Dungeons liegen jetzt kurz vor den Dörfern.", "Auf Strassen läufst du etwas schneller."] },
+    { img: "img/up-schatz.jpg", date: "6. Dezember 2026", small: 1, t: "Bewachte Schätze, seltene Erze", l: ["Vergrabene Schätze haben drei Wächter, Inselschätze fünf.", "Je besser ein Erz, desto seltener ist es.", "Erze und Barren bringen beim Verkaufen mehr Münzen."] },
+    { img: "img/up-freunde.jpg", date: "6. Dezember 2026", small: 1, t: "Besser zusammen spielen", l: ["Nimm deinen eigenen Helden mit auf die Insel deines Freundes.", "Ihr seht euch auch in Höhlen und Dungeons, samt euren Zaubern.", "Der Gastgeber stellt die Schwierigkeit für alle ein."] },
     { img: "img/up-labyrinth.jpg", date: "6. Dezember 2026", t: "Dungeons werden Labyrinthe", l: ["Enge Gänge, Sackgassen und Schätze am Ende versteckter Wege.", "Die Karte zeigt nur, was du schon erkundet hast.", "Angriffstaste halten lädt den Schlag auf."] },
     { img: "img/up-pferde.jpg", date: "5. Dezember 2026", t: "Pferde, Wagen und Händler", l: ["Wildpferde mit Beeren zähmen und reiten.", "Einen Pferdewagen bauen, der deine Ladung zieht.", "Händler nehmen dich ins nächste Dorf mit."] },
     { img: "img/up-ruestung.jpg", date: "5. Dezember 2026", t: "Helme, Beinschienen und Umhänge", l: ["Vier neue Umhänge mit eigenen Vorteilen.", "Gute Rüstung und Waffen halten viel länger.", "Mit der Ausweichrolle rollst du durch Angriffe hindurch."] },
     { img: "img/up-dungeons.jpg", date: "5. Dezember 2026", t: "Offene Dungeons", l: ["Sechs alte Steintore in der Welt, von leicht bis tödlich.", "Drei neue Innenwelten: Kristallhöhle, Wächtertempel und Eishöhle.", "Was du geräumt hast, bleibt bis zum nächsten Tag leer."] },
     { img: "img/up-fallen.jpg", date: "5. Dezember 2026", t: "Fallen, neue Erze, neue Gegner", l: ["Schwingende Klingen, Flammen und Stampfer.", "Kupfer, Silber und Glutstein für neue Waffen und Rüstungen.", "Jeder Dungeon hat eigene Bewohner."] },
-    { img: "img/up-parieren.jpg", date: "5. Dezember 2026", t: "Parieren und zweite Boss-Phase", l: ["Im richtigen Moment blocken pariert den Schlag.", "Bosse erheben sich bei halber Kraft stärker.", "Der Veilwood ist versiegelt, bis du sein Siegel findest."] },
-    { img: "img/up-nacht.jpg", date: "5. Dezember 2026", t: "Deutsch und gemeinsam schlafen", l: ["Das ganze Spiel gibt es auf Deutsch.", "Online vergeht die Nacht, wenn alle im Bett liegen.", "Zu zweit passt ihr in ein Bett."] },
+    { img: "img/up-parieren.jpg", date: "5. Dezember 2026", small: 1, t: "Parieren und zweite Boss-Phase", l: ["Im richtigen Moment blocken pariert den Schlag.", "Bosse erheben sich bei halber Kraft stärker.", "Der Veilwood ist versiegelt, bis du sein Siegel findest."] },
+    { img: "img/up-nacht.jpg", date: "5. Dezember 2026", small: 1, t: "Deutsch und gemeinsam schlafen", l: ["Das ganze Spiel gibt es auf Deutsch.", "Online vergeht die Nacht, wenn alle im Bett liegen.", "Zu zweit passt ihr in ein Bett."] },
     { img: "img/up-bauen.jpg", date: "4. Dezember 2026", t: "Frei bauen, kochen, Bogen schiessen", l: ["Stapel Stämme, wie du willst, und säg sie mit der Axt zu.", "Fleisch am Feuer braten, Erz in der Schmiede schmelzen.", "Steinschleuder und Bogen."] },
-    { img: "img/up-app.jpg", date: "4. Dezember 2026", t: "Aschenwald wird eine App", l: ["Doppelklick auf Aschenwald.exe genügt.", "Neue Grafikstufe Ultra.", "Sieben Erzähler am Wegrand kennen die alte Geschichte."] },
-    { img: "img/up-codes.jpg", date: "3. Dezember 2026", t: "Beitreten mit kurzem Code", l: ["Freunde treten mit einem kurzen Code bei.", "Karte und Kompass zeigen, wo die anderen sind.", "Fünf Speicherplätze für deine Inseln."] },
+    { img: "img/up-app.jpg", date: "4. Dezember 2026", small: 1, t: "Aschenwald wird eine App", l: ["Doppelklick auf Aschenwald.exe genügt.", "Neue Grafikstufe Ultra.", "Sieben Erzähler am Wegrand kennen die alte Geschichte."] },
+    { img: "img/up-codes.jpg", date: "3. Dezember 2026", small: 1, t: "Beitreten mit kurzem Code", l: ["Freunde treten mit einem kurzen Code bei.", "Karte und Kompass zeigen, wo die anderen sind.", "Fünf Speicherplätze für deine Inseln."] },
   ];
   const PICS = [
     ["img/held-win.jpg", "Die Goldesche im Morgenlicht"],
@@ -349,7 +359,9 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
   const dlg = $("#dlg");
   let at = 0;
 
-  $("#ups").innerHTML = UPS.map((u, i) => `<button class="card${i ? "" : " first"}" type="button" data-u="${i}"><img src="${u.img}" alt="" loading="lazy"><span><b>${esc(u.t)}</b><small>${u.date}</small></span></button>`).join("");
+  // only big updates (new places, things, creatures) get a card with a picture; the small ones are a plain list
+  $("#ups").innerHTML = UPS.map((u, i) => [u, i]).filter(x => !x[0].small).map(([u, i], k) => `<button class="card${k ? "" : " first"}" type="button" data-u="${i}"><img src="${u.img}" alt="" loading="lazy"><span><b>${esc(u.t)}</b><small>${u.date}</small></span></button>`).join("");
+  $("#smallups").innerHTML = UPS.filter(u => u.small).map(u => `<details><summary><b>${esc(u.t)}</b><small>${u.date}</small></summary><ul>${u.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");
   $("#pics").innerHTML = PICS.map((p, i) => `<button class="card" type="button" data-i="${i}" aria-label="${esc(p[1])}"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"></button>`).join("");
 
   const openUp = i => {
