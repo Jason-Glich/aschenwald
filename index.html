@@ -113,8 +113,16 @@ h2 { font: 400 clamp(34px, 4.4vw, 48px)/1.05 var(--display); margin-bottom: 20px
 dialog { width: min(920px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--side); color: var(--bone); overflow: auto; }
 dialog::backdrop { background: rgba(4,6,5,.82); }
 dialog.wide { width: min(1400px, calc(100vw - 24px)); }
-#dimg { width: 100%; max-height: 52vh; object-fit: cover; }
-.wide #dimg { max-height: calc(100dvh - 120px); object-fit: contain; background: #000; }
+.stage { position: relative; background: #000; touch-action: pan-y; }
+#dimg { display: block; width: 100%; aspect-ratio: 16/9; max-height: 58vh; object-fit: cover; }
+.side { position: absolute; top: 50%; transform: translateY(-50%); width: 54px; height: 54px; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(8,11,9,.72); color: var(--bone); font-size: 34px; line-height: 1; cursor: pointer; z-index: 1; }
+.side:hover, .side:focus-visible { background: rgba(8,11,9,.95); border-color: var(--ember); }
+.side.l { left: 12px; } .side.r { right: 12px; }
+.cnt, .cap { position: absolute; bottom: 10px; padding: 4px 11px; border-radius: 4px; background: rgba(8,11,9,.78); font-size: 15px; }
+.cnt { right: 12px; } .cap { left: 12px; max-width: calc(100% - 110px); }
+.cnt:empty, .cap:empty { display: none; }
+.nb { position: absolute; top: 10px; right: 10px; padding: 3px 10px; border-radius: 4px; background: rgba(8,11,9,.8); color: var(--bone); font-size: 14px; font-style: normal; }
+.wide #dimg { aspect-ratio: auto; max-height: calc(100dvh - 120px); object-fit: contain; background: #000; }
 .dtext { padding: 20px clamp(18px, 4vw, 34px) 26px; }
 .dtext h2 { margin: 2px 0 12px; }
 .dtext small { color: var(--dim); font-size: 15px; }
@@ -122,8 +130,6 @@ dialog.wide { width: min(1400px, calc(100vw - 24px)); }
 .dtext li::marker { color: var(--ember); }
 .wide .dtext { padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .x { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: rgba(8,11,9,.8); font-size: 22px; cursor: pointer; z-index: 2; }
-.pn { display: flex; gap: 8px; }
-.pn button { width: 48px; height: 44px; border: 0; border-radius: 4px; background: #26332b; font-size: 22px; cursor: pointer; }
 
 /* how-to */
 .sw { display: inline-flex; background: var(--panel); border-radius: 4px; padding: 4px; margin-bottom: 22px; }
@@ -295,8 +301,8 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
 
 <dialog id="dlg" aria-labelledby="dtitle">
   <button class="x" type="button" id="dx" aria-label="Schliessen">✕</button>
-  <img id="dimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt="">
-  <div class="dtext"><div><small id="ddate"></small><h2 id="dtitle"></h2><ul id="dlist"></ul></div><div class="pn" id="dpn"><button type="button" id="prev" aria-label="Voriges Bild">‹</button><button type="button" id="next" aria-label="Nächstes Bild">›</button></div></div>
+  <div class="stage"><img id="dimg" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""><button type="button" class="side l" id="prev" aria-label="Voriges Bild">‹</button><button type="button" class="side r" id="next" aria-label="Nächstes Bild">›</button><span class="cap" id="dcap"></span><span class="cnt" id="dcnt"></span></div>
+  <div class="dtext"><div><small id="ddate"></small><h2 id="dtitle"></h2><ul id="dlist"></ul></div></div>
 </dialog>
 
 <script>
@@ -308,29 +314,29 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
   };
   // Newest first. The text of an update only shows once its card is opened.
   const UPS = [
-    { img: "img/up-schnee.jpg", date: "16. Dezember 2026", t: "Schnee, Nebel und neue Himmel", l: ["Es kann jetzt auch im Herbst und im Frühling schneien. Das Gras verschwindet unter dem Schnee, und Spieler und Pferde hinterlassen Fussspuren, die langsam wieder zuschneien.", "Ab und zu ziehen kurze Nebelschwaden durch. Jeder Tag und jede Nacht hat einen eigenen Himmel: Milchstrasse, Nordlichter, ein grosser Mond, Sternschnuppen oder selten ein roter Mond.", "Die Rätsel in den Tempeln sind schwerer. Die Schrift ist in den Stein geritzt oder mit roter Erde an die Wand gemalt."] },
+    { img: "img/up-schnee.jpg", cap: "Schnee im Dorf", more: [["img/g-schnee-1.jpg", "Fussspuren im frischen Schnee"], ["img/g-schnee-2.jpg", "Taut der Schnee, kommt das Gras zurück"], ["img/g-schnee-3.jpg", "Nebelschwaden ziehen durchs Dorf"], ["img/g-schnee-4.jpg", "Nordlichter über dem Meer"], ["img/g-schnee-5.jpg", "Die Milchstrasse"], ["img/g-schnee-6.jpg", "Ein grosser Mond über dem Meer"], ["img/g-schnee-7.jpg", "Federwolken am Morgen"], ["img/g-schnee-8.jpg", "Mit roter Erde an die Wand gemalt"], ["img/g-schnee-9.jpg", "In den Stein geritzt"]], date: "16. Dezember 2026", t: "Schnee, Nebel und neue Himmel", l: ["Es kann jetzt auch im Herbst und im Frühling schneien. Das Gras verschwindet unter dem Schnee, und Spieler und Pferde hinterlassen Fussspuren, die langsam wieder zuschneien.", "Ab und zu ziehen kurze Nebelschwaden durch. Jeder Tag und jede Nacht hat einen eigenen Himmel: Milchstrasse, Nordlichter, ein grosser Mond, Sternschnuppen oder selten ein roter Mond.", "Die Rätsel in den Tempeln sind schwerer. Die Schrift ist in den Stein geritzt oder mit roter Erde an die Wand gemalt."] },
     { img: "img/up-hilfe.jpg", date: "16. Dezember 2026", small: 1, t: "Hilfe für den Anfang", l: ["Beten und Meditieren stehen jetzt auf der ersten Seite der Gesten, und das Spiel sagt dir, wozu sie gut sind.", "Fahr mit der Maus über einen Gegenstand: Eine kurze Karte sagt, was er macht. Am Boden steht es gleich unter dem Namen.", "Die Leute im Dorf geben dir Tipps und haben weniger, aber bessere Fragen. Ein paar Wände, durch die man laufen konnte, sind jetzt fest."] },
     { img: "img/up-acht.jpg", date: "15. Dezember 2026", small: 1, t: "Bis zu 8 Spieler", l: ["Jetzt spielen bis zu acht Leute zusammen auf einer Insel: der Gastgeber und sieben Freunde.", "In der Wartehalle stehen alle nebeneinander am Strand.", "Bosse werden mit jedem Freund stärker."] },
-    { img: "img/up-handy.jpg", date: "15. Dezember 2026", t: "Aschenwald auf dem Handy", l: ["Eine kleine Version für Android und iPhone, direkt im Browser, ohne Download.", "Knöpfe auf dem Bildschirm: Kreis links zum Laufen, rechts wischen zum Schauen.", "Eine eigene kleine Insel mit drei Toren und sechs offenen Verliesen."] },
-    { img: "img/up-hallen.jpg", date: "14. Dezember 2026", t: "Neue Hallen und Musik für jeden Boss", l: ["Jeder der elf Bosse hat sein eigenes Musikstück.", "Die Hallen sind doppelt so hoch: ein Festsaal unter Wurzeln, eine Bibliothek im Meer, ein Thron zwischen Lavafällen.", "Bosse werden stärker, je stärker du bist und je mehr Freunde mitkämpfen."] },
+    { img: "img/up-handy.jpg", more: [["img/g-handy-1.jpg", "Knöpfe zum Laufen und Kämpfen"], ["img/g-handy-2.jpg", "Kampf gegen einen Steinwächter"], ["img/g-handy-3.jpg", "Abend auf der kleinen Insel"], ["img/g-handy-4.jpg", "Der Rucksack auf dem Handy"]], date: "15. Dezember 2026", t: "Aschenwald auf dem Handy", l: ["Eine kleine Version für Android und iPhone, direkt im Browser, ohne Download.", "Knöpfe auf dem Bildschirm: Kreis links zum Laufen, rechts wischen zum Schauen.", "Eine eigene kleine Insel mit drei Toren und sechs offenen Verliesen."] },
+    { img: "img/up-hallen.jpg", more: [["img/g-hallen-1.jpg", "Der Festsaal unter den Wurzeln"], ["img/g-hallen-2.jpg", "Die Bibliothek im Meer"], ["img/g-hallen-3.jpg", "Der Thron zwischen Lavafällen"], ["img/g-hallen-4.jpg", "Die Gruft des Knochenkönigs"], ["img/g-hallen-5.jpg", "Die Eishalle des Frostwurms"], ["img/g-hallen-6.jpg", "Das Nest der Brutmutter"]], date: "14. Dezember 2026", t: "Neue Hallen und Musik für jeden Boss", l: ["Jeder der elf Bosse hat sein eigenes Musikstück.", "Die Hallen sind doppelt so hoch: ein Festsaal unter Wurzeln, eine Bibliothek im Meer, ein Thron zwischen Lavafällen.", "Bosse werden stärker, je stärker du bist und je mehr Freunde mitkämpfen."] },
     { img: "img/up-mac.jpg", date: "14. Dezember 2026", small: 1, t: "Aschenwald für den Mac", l: ["Läuft auf Macs mit Apple- und Intel-Chip.", "Noch auf keinem echten Mac ausprobiert: Sag uns, ob es klappt."] },
-    { img: "img/up-bosse.jpg", date: "14. Dezember 2026", t: "Jeder Boss ist ein eigenes Wesen", l: ["Ein laufender Baum, ein Tintenwesen, eine Königin mit Flügeln aus Feuer.", "Drei neue Bosse: Brutmutter, Knochenkönig und Frostwurm.", "Jeder hat Schwächen. Goldene Zahlen heissen: Das wirkt gut."] },
-    { img: "img/up-baum.jpg", date: "14. Dezember 2026", t: "Die Geschichte der Goldesche", l: ["Der grosse Baum steht im Krater und zeigt, wie weit du bist.", "An Laternenfeuern rastest, speicherst und reist du.", "Drei verschiedene Enden."] },
-    { img: "img/up-zauber.jpg", date: "7. Dezember 2026", t: "Geisterruf und neue Pfeile", l: ["Neuer Zauber: Ein Geisterkrieger kämpft 40 Sekunden an deiner Seite.", "Aurel der Magier lehrt dich im Dorf Zauber.", "Feuerstein-, Silber-, Glut- und Feuerpfeile."] },
+    { img: "img/up-bosse.jpg", more: [["img/pic-koenigin.jpg", "Ysolde, die Aschenkönigin"], ["img/pic-spinne.jpg", "Die Brutmutter"], ["img/pic-knochen.jpg", "Der Knochenkönig"], ["img/pic-wurm.jpg", "Der Frostwurm"], ["img/pic-wurzel.jpg", "Ostwin, der Wurzelvater"], ["img/pic-koloss.jpg", "Der Riese aus Stein"]], date: "14. Dezember 2026", t: "Jeder Boss ist ein eigenes Wesen", l: ["Ein laufender Baum, ein Tintenwesen, eine Königin mit Flügeln aus Feuer.", "Drei neue Bosse: Brutmutter, Knochenkönig und Frostwurm.", "Jeder hat Schwächen. Goldene Zahlen heissen: Das wirkt gut."] },
+    { img: "img/up-baum.jpg", more: [["img/g-baum-1.jpg", "Die Insel mit der Goldesche"], ["img/held-win.jpg", "Die Goldesche im Morgenlicht"], ["img/g-baum-2.jpg", "Unter der goldenen Krone"], ["img/g-baum-3.jpg", "Die Goldesche in der Nacht"], ["img/g-baum-4.jpg", "Die Goldesche über dem Dorf"]], date: "14. Dezember 2026", t: "Die Geschichte der Goldesche", l: ["Der grosse Baum steht im Krater und zeigt, wie weit du bist.", "An Laternenfeuern rastest, speicherst und reist du.", "Drei verschiedene Enden."] },
+    { img: "img/up-zauber.jpg", more: [["img/g-zauber-1.jpg", "Der Geisterkrieger kämpft mit dir"], ["img/g-zauber-2.jpg", "Zu zweit gegen Schattenwesen"], ["img/g-zauber-3.jpg", "Ein Zauber trifft"]], date: "7. Dezember 2026", t: "Geisterruf und neue Pfeile", l: ["Neuer Zauber: Ein Geisterkrieger kämpft 40 Sekunden an deiner Seite.", "Aurel der Magier lehrt dich im Dorf Zauber.", "Feuerstein-, Silber-, Glut- und Feuerpfeile."] },
     { img: "img/up-schmied.jpg", date: "7. Dezember 2026", t: "Waffen verbessern beim Schmied", l: ["Mit Monsterkugeln schmiedest du Waffen bis Stufe 10.", "Legendäre Waffen brauchen Kugeln von Bossen.", "Sieben neue Talismane.", "Schwere Schläge bringen Gegner ins Taumeln."] },
-    { img: "img/up-waffen.jpg", date: "7. Dezember 2026", t: "Sechs legendäre Waffen", l: ["Jede gibt es nur einmal pro Welt, jede hat einen eigenen Spezialangriff.", "Neue Inseln sind grösser und haben jedes Mal eine andere Küste.", "Beim Schmied lernst du das Schmieden."] },
-    { img: "img/up-raetsel.jpg", date: "6. Dezember 2026", t: "Geheime Kammern und Rätselverse", l: ["Hinter rissigen Wänden liegen versteckte Kammern.", "Verse an der Wand verraten die Lösung der Rätsel.", "Bosse schützen sich bei halber Kraft mit Kristallen."] },
+    { img: "img/up-waffen.jpg", more: [["img/g-waffen-1.jpg", "Ein Spezialangriff mit Eis"], ["img/g-waffen-2.jpg", "Eine Explosion aus Licht"], ["img/g-waffen-3.jpg", "Ein Treffer mit voller Wucht"], ["img/g-waffen-4.jpg", "Ein Speerwurf voller Funken"]], date: "7. Dezember 2026", t: "Sechs legendäre Waffen", l: ["Jede gibt es nur einmal pro Welt, jede hat einen eigenen Spezialangriff.", "Neue Inseln sind grösser und haben jedes Mal eine andere Küste.", "Beim Schmied lernst du das Schmieden."] },
+    { img: "img/up-raetsel.jpg", more: [["img/g-raetsel-1.jpg", "Druckplatten mit Zeichen"], ["img/g-raetsel-2.jpg", "Ein Raum mit Feuerschalen"], ["img/g-raetsel-3.jpg", "Eine versteckte Kammer"]], date: "6. Dezember 2026", t: "Geheime Kammern und Rätselverse", l: ["Hinter rissigen Wänden liegen versteckte Kammern.", "Verse an der Wand verraten die Lösung der Rätsel.", "Bosse schützen sich bei halber Kraft mit Kristallen."] },
     { img: "img/up-speichern.jpg", date: "6. Dezember 2026", small: 1, t: "Sicher speichern, leichter anfangen", l: ["Das Spiel speichert jede Minute, beim Beenden und vor jedem Update.", "Die leichtesten Dungeons liegen jetzt kurz vor den Dörfern.", "Auf Strassen läufst du etwas schneller."] },
     { img: "img/up-schatz.jpg", date: "6. Dezember 2026", small: 1, t: "Bewachte Schätze, seltene Erze", l: ["Vergrabene Schätze haben drei Wächter, Inselschätze fünf.", "Je besser ein Erz, desto seltener ist es.", "Erze und Barren bringen beim Verkaufen mehr Münzen."] },
     { img: "img/up-freunde.jpg", date: "6. Dezember 2026", small: 1, t: "Besser zusammen spielen", l: ["Nimm deinen eigenen Helden mit auf die Insel deines Freundes.", "Ihr seht euch auch in Höhlen und Dungeons, samt euren Zaubern.", "Der Gastgeber stellt die Schwierigkeit für alle ein."] },
-    { img: "img/up-labyrinth.jpg", date: "6. Dezember 2026", t: "Dungeons werden Labyrinthe", l: ["Enge Gänge, Sackgassen und Schätze am Ende versteckter Wege.", "Die Karte zeigt nur, was du schon erkundet hast.", "Angriffstaste halten lädt den Schlag auf."] },
-    { img: "img/up-pferde.jpg", date: "5. Dezember 2026", t: "Pferde, Wagen und Händler", l: ["Wildpferde mit Beeren zähmen und reiten.", "Einen Pferdewagen bauen, der deine Ladung zieht.", "Händler nehmen dich ins nächste Dorf mit."] },
+    { img: "img/up-labyrinth.jpg", more: [["img/g-laby-1.jpg", "Lange, enge Gänge"], ["img/g-laby-2.jpg", "Ein Schatz am Ende des Wegs"], ["img/g-laby-3.jpg", "Tief unten glüht der Boden"]], date: "6. Dezember 2026", t: "Dungeons werden Labyrinthe", l: ["Enge Gänge, Sackgassen und Schätze am Ende versteckter Wege.", "Die Karte zeigt nur, was du schon erkundet hast.", "Angriffstaste halten lädt den Schlag auf."] },
+    { img: "img/up-pferde.jpg", more: [["img/g-pferde-1.jpg", "Ritt durch den Kirschwald"], ["img/pic-ritt.jpg", "Ritt durch den Wald"], ["img/g-pferde-2.jpg", "Mit dem Schwert im Sattel"], ["img/g-pferde-3.jpg", "Ein Pferdewagen am Lager"]], date: "5. Dezember 2026", t: "Pferde, Wagen und Händler", l: ["Wildpferde mit Beeren zähmen und reiten.", "Einen Pferdewagen bauen, der deine Ladung zieht.", "Händler nehmen dich ins nächste Dorf mit."] },
     { img: "img/up-ruestung.jpg", date: "5. Dezember 2026", t: "Helme, Beinschienen und Umhänge", l: ["Vier neue Umhänge mit eigenen Vorteilen.", "Gute Rüstung und Waffen halten viel länger.", "Mit der Ausweichrolle rollst du durch Angriffe hindurch."] },
-    { img: "img/up-dungeons.jpg", date: "5. Dezember 2026", t: "Offene Dungeons", l: ["Sechs alte Steintore in der Welt, von leicht bis tödlich.", "Drei neue Innenwelten: Kristallhöhle, Wächtertempel und Eishöhle.", "Was du geräumt hast, bleibt bis zum nächsten Tag leer."] },
-    { img: "img/up-fallen.jpg", date: "5. Dezember 2026", t: "Fallen, neue Erze, neue Gegner", l: ["Schwingende Klingen, Flammen und Stampfer.", "Kupfer, Silber und Glutstein für neue Waffen und Rüstungen.", "Jeder Dungeon hat eigene Bewohner."] },
+    { img: "img/up-dungeons.jpg", more: [["img/g-dun-1.jpg", "Ein altes Steintor im Wald"], ["img/g-dun-2.jpg", "Kampf in den Sternfallhallen"], ["img/g-dun-3.jpg", "Der Frostschlund"], ["img/g-dun-4.jpg", "Dungeon bezwungen"]], date: "5. Dezember 2026", t: "Offene Dungeons", l: ["Sechs alte Steintore in der Welt, von leicht bis tödlich.", "Drei neue Innenwelten: Kristallhöhle, Wächtertempel und Eishöhle.", "Was du geräumt hast, bleibt bis zum nächsten Tag leer."] },
+    { img: "img/up-fallen.jpg", more: [["img/g-fallen-1.jpg", "Flammen aus dem Boden"], ["img/pic-klingen.jpg", "Schwingende Klingen"], ["img/g-fallen-2.jpg", "Feuerfallen in der Tiefe"], ["img/g-fallen-3.jpg", "Neue Gegner in jedem Dungeon"]], date: "5. Dezember 2026", t: "Fallen, neue Erze, neue Gegner", l: ["Schwingende Klingen, Flammen und Stampfer.", "Kupfer, Silber und Glutstein für neue Waffen und Rüstungen.", "Jeder Dungeon hat eigene Bewohner."] },
     { img: "img/up-parieren.jpg", date: "5. Dezember 2026", small: 1, t: "Parieren und zweite Boss-Phase", l: ["Im richtigen Moment blocken pariert den Schlag.", "Bosse erheben sich bei halber Kraft stärker.", "Der Veilwood ist versiegelt, bis du sein Siegel findest."] },
     { img: "img/up-nacht.jpg", date: "5. Dezember 2026", small: 1, t: "Deutsch und gemeinsam schlafen", l: ["Das ganze Spiel gibt es auf Deutsch.", "Online vergeht die Nacht, wenn alle im Bett liegen.", "Zu zweit passt ihr in ein Bett."] },
-    { img: "img/up-bauen.jpg", date: "4. Dezember 2026", t: "Frei bauen, kochen, Bogen schiessen", l: ["Stapel Stämme, wie du willst, und säg sie mit der Axt zu.", "Fleisch am Feuer braten, Erz in der Schmiede schmelzen.", "Steinschleuder und Bogen."] },
+    { img: "img/up-bauen.jpg", more: [["img/g-bauen-1.jpg", "Am Lagerfeuer"], ["img/pic-lager.jpg", "Am Lagerfeuer mit Freunden"], ["img/g-bauen-2.jpg", "Das Lager im Kirschwald"], ["img/g-bauen-3.jpg", "Fackeln in der Dämmerung"]], date: "4. Dezember 2026", t: "Frei bauen, kochen, Bogen schiessen", l: ["Stapel Stämme, wie du willst, und säg sie mit der Axt zu.", "Fleisch am Feuer braten, Erz in der Schmiede schmelzen.", "Steinschleuder und Bogen."] },
     { img: "img/up-app.jpg", date: "4. Dezember 2026", small: 1, t: "Aschenwald wird eine App", l: ["Doppelklick auf Aschenwald.exe genügt.", "Neue Grafikstufe Ultra.", "Sieben Erzähler am Wegrand kennen die alte Geschichte."] },
     { img: "img/up-codes.jpg", date: "3. Dezember 2026", small: 1, t: "Beitreten mit kurzem Code", l: ["Freunde treten mit einem kurzen Code bei.", "Karte und Kompass zeigen, wo die anderen sind.", "Fünf Speicherplätze für deine Inseln."] },
   ];
@@ -358,34 +364,46 @@ footer { color: var(--dim); font-size: 14px; padding: 0 clamp(16px, 3vw, 40px) 2
   const $ = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const dlg = $("#dlg");
-  let at = 0;
+  let gal = [], at = 0;
 
   // only big updates (new places, things, creatures) get a card with a picture; the small ones are a plain list
-  $("#ups").innerHTML = UPS.map((u, i) => [u, i]).filter(x => !x[0].small).map(([u, i], k) => `<button class="card${k ? "" : " first"}" type="button" data-u="${i}"><img src="${u.img}" alt="" loading="lazy"><span><b>${esc(u.t)}</b><small>${u.date}</small></span></button>`).join("");
+  $("#ups").innerHTML = UPS.map((u, i) => [u, i]).filter(x => !x[0].small).map(([u, i], k) => `<button class="card${k ? "" : " first"}" type="button" data-u="${i}"><img src="${u.img}" alt="" loading="lazy">${u.more ? `<i class="nb">${u.more.length + 1} Bilder</i>` : ""}<span><b>${esc(u.t)}</b><small>${u.date}</small></span></button>`).join("");
   $("#smallups").innerHTML = UPS.filter(u => u.small).map(u => `<details><summary><b>${esc(u.t)}</b><small>${u.date}</small></summary><ul>${u.l.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>`).join("");
   $("#pics").innerHTML = PICS.map((p, i) => `<button class="card" type="button" data-i="${i}" aria-label="${esc(p[1])}"><img src="${p[0]}" alt="${esc(p[1])}" loading="lazy"></button>`).join("");
 
+  // one gallery for both: the pictures of an update (arrows at the sides) or the big picture page
+  const show = i => {
+    at = (i + gal.length) % gal.length;
+    const [src, cap] = gal[at], many = gal.length > 1;
+    $("#dimg").src = src; $("#dimg").alt = cap || $("#dtitle").textContent;
+    $("#prev").hidden = $("#next").hidden = !many;
+    $("#dcnt").textContent = many ? `${at + 1} / ${gal.length}` : "";
+    if (dlg.className === "wide") $("#dtitle").textContent = cap; else $("#dcap").textContent = cap || "";
+    if (many) new Image().src = gal[(at + 1) % gal.length][0];
+  };
   const openUp = i => {
     const u = UPS[i];
-    dlg.className = ""; $("#dpn").hidden = true; $("#dlist").hidden = false;
-    $("#dimg").src = u.img; $("#dimg").alt = u.t;
+    gal = [[u.img, u.cap || ""], ...(u.more || [])];
+    dlg.className = ""; $("#dlist").hidden = false;
     $("#ddate").textContent = u.date; $("#dtitle").textContent = u.t;
     $("#dlist").innerHTML = u.l.map(x => `<li>${esc(x)}</li>`).join("");
-    dlg.showModal(); dlg.scrollTop = 0;
+    show(0); dlg.showModal(); dlg.scrollTop = 0;
   };
   const showPic = i => {
-    at = (i + PICS.length) % PICS.length;
-    dlg.className = "wide"; $("#dpn").hidden = false; $("#dlist").hidden = true; $("#ddate").textContent = "";
-    $("#dimg").src = PICS[at][0]; $("#dimg").alt = PICS[at][1]; $("#dtitle").textContent = PICS[at][1];
+    gal = PICS; dlg.className = "wide"; $("#dlist").hidden = true; $("#ddate").textContent = ""; $("#dcap").textContent = "";
+    show(i);
     if (!dlg.open) dlg.showModal();
   };
   $("#ups").onclick = e => { const b = e.target.closest("[data-u]"); if (b) openUp(+b.dataset.u); };
   $("#pics").onclick = e => { const b = e.target.closest("[data-i]"); if (b) showPic(+b.dataset.i); };
   $("#dx").onclick = () => dlg.close();
-  $("#prev").onclick = () => showPic(at - 1);
-  $("#next").onclick = () => showPic(at + 1);
+  $("#prev").onclick = () => show(at - 1);
+  $("#next").onclick = () => show(at + 1);
+  let sx = null;
+  $(".stage").addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
+  $(".stage").addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 40 && gal.length > 1) show(at + (dx < 0 ? 1 : -1)); });
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
-  dlg.onkeydown = e => { if (dlg.className !== "wide") return; if (e.key === "ArrowRight") showPic(at + 1); if (e.key === "ArrowLeft") showPic(at - 1); };
+  dlg.onkeydown = e => { if (gal.length < 2) return; if (e.key === "ArrowRight") show(at + 1); if (e.key === "ArrowLeft") show(at - 1); };
 
   const edition = k => {
     const d = EDS[k];
